@@ -1,0 +1,1497 @@
+[
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "1KOMMA5°",
+      "ats": "personio",
+      "ats_slug": "1komma5grad",
+      "careers_url": "https://1komma5grad.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 1
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Adjust",
+      "ats": "recruitee",
+      "ats_slug": "adjust",
+      "careers_url": "https://adjust.recruitee.com",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 2
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Adyen",
+      "ats": "greenhouse",
+      "ats_slug": "adyen",
+      "careers_url": "https://job-boards.greenhouse.io/adyen",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 3
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Agicap",
+      "ats": "lever",
+      "ats_slug": "agicap",
+      "careers_url": "https://jobs.lever.co/agicap",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 4
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Airtable",
+      "ats": "greenhouse",
+      "ats_slug": "airtable",
+      "careers_url": "https://job-boards.greenhouse.io/airtable",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 5
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Aleph Alpha",
+      "ats": "ashby",
+      "ats_slug": "alephalpha",
+      "careers_url": "https://jobs.ashbyhq.com/alephalpha",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 6
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "AUTO1 Group",
+      "ats": "greenhouse",
+      "ats_slug": "auto1group",
+      "careers_url": "https://job-boards.greenhouse.io/auto1group",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 7
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Babbel",
+      "ats": "ashby",
+      "ats_slug": "babbel",
+      "careers_url": "https://jobs.ashbyhq.com/babbel",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 8
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Billie",
+      "ats": "ashby",
+      "ats_slug": "billie",
+      "careers_url": "https://jobs.ashbyhq.com/billie",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 9
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Bitpanda",
+      "ats": "greenhouse",
+      "ats_slug": "bitpanda",
+      "careers_url": "https://job-boards.greenhouse.io/bitpanda",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 10
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Black Forest Labs",
+      "ats": "ashby",
+      "ats_slug": "black-forest-labs",
+      "careers_url": "https://jobs.ashbyhq.com/black-forest-labs",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 11
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Buffer",
+      "ats": "ashby",
+      "ats_slug": "buffer",
+      "careers_url": "https://jobs.ashbyhq.com/buffer",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 12
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Camunda",
+      "ats": "ashby",
+      "ats_slug": "camunda",
+      "careers_url": "https://jobs.ashbyhq.com/camunda",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 13
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Canonical",
+      "ats": "greenhouse",
+      "ats_slug": "canonical",
+      "careers_url": "https://job-boards.greenhouse.io/canonical",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 14
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Cargoboard",
+      "ats": "personio",
+      "ats_slug": "cargoboard",
+      "careers_url": "https://cargoboard.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 15
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Celonis",
+      "ats": "greenhouse",
+      "ats_slug": "celonis",
+      "careers_url": "https://job-boards.greenhouse.io/celonis",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 16
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Choco",
+      "ats": "ashby",
+      "ats_slug": "choco",
+      "careers_url": "https://jobs.ashbyhq.com/choco",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 17
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Clark",
+      "ats": "personio",
+      "ats_slug": "clark",
+      "careers_url": "https://clark.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 18
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Cloudflare",
+      "ats": "greenhouse",
+      "ats_slug": "cloudflare",
+      "careers_url": "https://job-boards.greenhouse.io/cloudflare",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 19
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Cognite",
+      "ats": "greenhouse",
+      "ats_slug": "cognite",
+      "careers_url": "https://job-boards.greenhouse.io/cognite",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 20
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "commercetools",
+      "ats": "greenhouse",
+      "ats_slug": "commercetools",
+      "careers_url": "https://job-boards.greenhouse.io/commercetools",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 21
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Contentful",
+      "ats": "greenhouse",
+      "ats_slug": "contentful",
+      "careers_url": "https://job-boards.greenhouse.io/contentful",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 22
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Contentsquare",
+      "ats": "lever",
+      "ats_slug": "contentsquare",
+      "careers_url": "https://jobs.lever.co/contentsquare",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 23
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Contentstack",
+      "ats": "greenhouse",
+      "ats_slug": "contentstack",
+      "careers_url": "https://job-boards.greenhouse.io/contentstack",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 24
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Cosuno",
+      "ats": "ashby",
+      "ats_slug": "cosuno",
+      "careers_url": "https://jobs.ashbyhq.com/cosuno",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 25
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Datadog",
+      "ats": "greenhouse",
+      "ats_slug": "datadog",
+      "careers_url": "https://job-boards.greenhouse.io/datadog",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 26
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "DeepL",
+      "ats": "ashby",
+      "ats_slug": "deepl",
+      "careers_url": "https://jobs.ashbyhq.com/deepl",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 27
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Delivery Hero",
+      "ats": "smartrecruiters",
+      "ats_slug": "deliveryhero",
+      "careers_url": "https://jobs.smartrecruiters.com/deliveryhero",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 28
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Docker",
+      "ats": "ashby",
+      "ats_slug": "docker",
+      "careers_url": "https://jobs.ashbyhq.com/docker",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 29
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Doctolib",
+      "ats": "ashby",
+      "ats_slug": "doctolib",
+      "careers_url": "https://jobs.ashbyhq.com/doctolib",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 30
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Elastic",
+      "ats": "greenhouse",
+      "ats_slug": "elastic",
+      "careers_url": "https://job-boards.greenhouse.io/elastic",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 31
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "ElevenLabs",
+      "ats": "ashby",
+      "ats_slug": "elevenlabs",
+      "careers_url": "https://jobs.ashbyhq.com/elevenlabs",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 32
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Enpal",
+      "ats": "ashby",
+      "ats_slug": "enpal",
+      "careers_url": "https://jobs.ashbyhq.com/enpal",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 33
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Exporto",
+      "ats": "personio",
+      "ats_slug": "exporto",
+      "careers_url": "https://exporto.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 34
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Feather",
+      "ats": "personio",
+      "ats_slug": "feather",
+      "careers_url": "https://feather.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 35
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Figma",
+      "ats": "greenhouse",
+      "ats_slug": "figma",
+      "careers_url": "https://job-boards.greenhouse.io/figma",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 36
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Finom",
+      "ats": "greenhouse",
+      "ats_slug": "finom",
+      "careers_url": "https://job-boards.greenhouse.io/finom",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 37
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Flink",
+      "ats": "ashby",
+      "ats_slug": "flink",
+      "careers_url": "https://jobs.ashbyhq.com/flink",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 38
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "FlixBus",
+      "ats": "greenhouse",
+      "ats_slug": "flix",
+      "careers_url": "https://job-boards.greenhouse.io/flix",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 39
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Forto",
+      "ats": "ashby",
+      "ats_slug": "forto",
+      "careers_url": "https://jobs.ashbyhq.com/forto",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 40
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Free Now",
+      "ats": "greenhouse",
+      "ats_slug": "freenow",
+      "careers_url": "https://job-boards.greenhouse.io/freenow",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 41
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "GetYourGuide",
+      "ats": "ashby",
+      "ats_slug": "getyourguide",
+      "careers_url": "https://jobs.ashbyhq.com/getyourguide",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 42
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "GitLab",
+      "ats": "greenhouse",
+      "ats_slug": "gitlab",
+      "careers_url": "https://job-boards.greenhouse.io/gitlab",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 43
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Grafana Labs",
+      "ats": "greenhouse",
+      "ats_slug": "grafanalabs",
+      "careers_url": "https://job-boards.greenhouse.io/grafanalabs",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 44
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Grover",
+      "ats": "greenhouse",
+      "ats_slug": "grover",
+      "careers_url": "https://job-boards.greenhouse.io/grover",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 45
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "HelloFresh",
+      "ats": "greenhouse",
+      "ats_slug": "hellofresh",
+      "careers_url": "https://job-boards.greenhouse.io/hellofresh",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 46
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Helsing",
+      "ats": "greenhouse",
+      "ats_slug": "helsing",
+      "careers_url": "https://job-boards.greenhouse.io/helsing",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 47
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Hetzner",
+      "ats": "recruitee",
+      "ats_slug": "hetzner",
+      "careers_url": "https://hetzner.recruitee.com",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 48
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Hive",
+      "ats": "greenhouse",
+      "ats_slug": "hive",
+      "careers_url": "https://job-boards.greenhouse.io/hive",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 49
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "home24",
+      "ats": "smartrecruiters",
+      "ats_slug": "home24",
+      "careers_url": "https://jobs.smartrecruiters.com/home24",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 50
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Homeday",
+      "ats": "personio",
+      "ats_slug": "homeday",
+      "careers_url": "https://homeday.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 51
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Ionos",
+      "ats": "greenhouse",
+      "ats_slug": "ionos",
+      "careers_url": "https://job-boards.greenhouse.io/ionos",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 52
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Isar Aerospace",
+      "ats": "greenhouse",
+      "ats_slug": "isaraerospace",
+      "careers_url": "https://job-boards.greenhouse.io/isaraerospace",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 53
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "JetBrains",
+      "ats": "greenhouse",
+      "ats_slug": "jetbrains",
+      "careers_url": "https://job-boards.greenhouse.io/jetbrains",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 54
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Klaviyo",
+      "ats": "greenhouse",
+      "ats_slug": "klaviyo",
+      "careers_url": "https://job-boards.greenhouse.io/klaviyo",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 55
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Knowunity",
+      "ats": "ashby",
+      "ats_slug": "knowunity",
+      "careers_url": "https://jobs.ashbyhq.com/knowunity",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 56
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Kraken",
+      "ats": "ashby",
+      "ats_slug": "kraken.com",
+      "careers_url": "https://jobs.ashbyhq.com/kraken.com",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 57
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Ledger",
+      "ats": "ashby",
+      "ats_slug": "ledger",
+      "careers_url": "https://jobs.ashbyhq.com/ledger",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 58
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Mapbox",
+      "ats": "ashby",
+      "ats_slug": "mapbox",
+      "careers_url": "https://jobs.ashbyhq.com/mapbox",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 59
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Merantix",
+      "ats": "personio",
+      "ats_slug": "merantix",
+      "careers_url": "https://merantix.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 60
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Miles Mobility",
+      "ats": "personio",
+      "ats_slug": "miles-mobility",
+      "careers_url": "https://miles-mobility.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 61
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Miro",
+      "ats": "greenhouse",
+      "ats_slug": "realtimeboardglobal",
+      "careers_url": "https://job-boards.greenhouse.io/realtimeboardglobal",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 62
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Mollie",
+      "ats": "ashby",
+      "ats_slug": "mollie",
+      "careers_url": "https://jobs.ashbyhq.com/mollie",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 63
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "MongoDB",
+      "ats": "greenhouse",
+      "ats_slug": "mongodb",
+      "careers_url": "https://job-boards.greenhouse.io/mongodb",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 64
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Moss",
+      "ats": "ashby",
+      "ats_slug": "moss",
+      "careers_url": "https://jobs.ashbyhq.com/moss",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 65
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Mozilla",
+      "ats": "greenhouse",
+      "ats_slug": "mozilla",
+      "careers_url": "https://job-boards.greenhouse.io/mozilla",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 66
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "N26",
+      "ats": "greenhouse",
+      "ats_slug": "n26",
+      "careers_url": "https://job-boards.greenhouse.io/n26",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 67
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "n8n",
+      "ats": "ashby",
+      "ats_slug": "n8n",
+      "careers_url": "https://jobs.ashbyhq.com/n8n",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 68
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Netlify",
+      "ats": "greenhouse",
+      "ats_slug": "netlify",
+      "careers_url": "https://job-boards.greenhouse.io/netlify",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 69
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Notion",
+      "ats": "ashby",
+      "ats_slug": "notion",
+      "careers_url": "https://jobs.ashbyhq.com/notion",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 70
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Omio",
+      "ats": "smartrecruiters",
+      "ats_slug": "omio",
+      "careers_url": "https://jobs.smartrecruiters.com/omio",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 71
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Ostrom",
+      "ats": "ashby",
+      "ats_slug": "ostrom",
+      "careers_url": "https://jobs.ashbyhq.com/ostrom",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 72
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Ottonova",
+      "ats": "personio",
+      "ats_slug": "ottonova",
+      "careers_url": "https://ottonova.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 73
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Oyster",
+      "ats": "ashby",
+      "ats_slug": "oyster",
+      "careers_url": "https://jobs.ashbyhq.com/oyster",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 74
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Parloa",
+      "ats": "ashby",
+      "ats_slug": "parloa",
+      "careers_url": "https://jobs.ashbyhq.com/parloa",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 75
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Personio",
+      "ats": "personio",
+      "ats_slug": "personio",
+      "careers_url": "https://personio.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 76
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Pigment",
+      "ats": "lever",
+      "ats_slug": "pigment",
+      "careers_url": "https://jobs.lever.co/pigment",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 77
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Pleo",
+      "ats": "ashby",
+      "ats_slug": "pleo",
+      "careers_url": "https://jobs.ashbyhq.com/pleo",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 78
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Pliant",
+      "ats": "ashby",
+      "ats_slug": "pliant",
+      "careers_url": "https://jobs.ashbyhq.com/pliant",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 79
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "PostHog",
+      "ats": "ashby",
+      "ats_slug": "posthog",
+      "careers_url": "https://jobs.ashbyhq.com/posthog",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 80
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Proton",
+      "ats": "greenhouse",
+      "ats_slug": "proton",
+      "careers_url": "https://job-boards.greenhouse.io/proton",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 81
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Qonto",
+      "ats": "ashby",
+      "ats_slug": "qonto",
+      "careers_url": "https://jobs.ashbyhq.com/qonto",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 82
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Raisin",
+      "ats": "greenhouse",
+      "ats_slug": "raisin",
+      "careers_url": "https://job-boards.greenhouse.io/raisin",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 83
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Remberg",
+      "ats": "ashby",
+      "ats_slug": "remberg",
+      "careers_url": "https://jobs.ashbyhq.com/remberg",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 84
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Sentry",
+      "ats": "ashby",
+      "ats_slug": "sentry",
+      "careers_url": "https://jobs.ashbyhq.com/sentry",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 85
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Solaris",
+      "ats": "greenhouse",
+      "ats_slug": "solarisbank",
+      "careers_url": "https://job-boards.greenhouse.io/solarisbank",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 86
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "SoundCloud",
+      "ats": "greenhouse",
+      "ats_slug": "soundcloud71",
+      "careers_url": "https://job-boards.greenhouse.io/soundcloud71",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 87
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Sourcegraph",
+      "ats": "greenhouse",
+      "ats_slug": "sourcegraph91",
+      "careers_url": "https://job-boards.greenhouse.io/sourcegraph91",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 88
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Staffbase",
+      "ats": "greenhouse",
+      "ats_slug": "staffbase",
+      "careers_url": "https://job-boards.greenhouse.io/staffbase",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 89
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Statista",
+      "ats": "ashby",
+      "ats_slug": "statista",
+      "careers_url": "https://jobs.ashbyhq.com/statista",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 90
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Storyblok",
+      "ats": "greenhouse",
+      "ats_slug": "storyblok",
+      "careers_url": "https://job-boards.greenhouse.io/storyblok",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 91
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Stripe",
+      "ats": "greenhouse",
+      "ats_slug": "stripe",
+      "careers_url": "https://job-boards.greenhouse.io/stripe",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 92
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "SumUp",
+      "ats": "greenhouse",
+      "ats_slug": "sumup",
+      "careers_url": "https://job-boards.greenhouse.io/sumup",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 93
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Supabase",
+      "ats": "ashby",
+      "ats_slug": "supabase",
+      "careers_url": "https://jobs.ashbyhq.com/supabase",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 94
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Synthesia",
+      "ats": "ashby",
+      "ats_slug": "synthesia",
+      "careers_url": "https://jobs.ashbyhq.com/synthesia",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 95
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Tacto",
+      "ats": "ashby",
+      "ats_slug": "tacto",
+      "careers_url": "https://jobs.ashbyhq.com/tacto",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 96
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Tailscale",
+      "ats": "greenhouse",
+      "ats_slug": "tailscale",
+      "careers_url": "https://job-boards.greenhouse.io/tailscale",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 97
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Temporal",
+      "ats": "ashby",
+      "ats_slug": "temporal",
+      "careers_url": "https://jobs.ashbyhq.com/temporal",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 98
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Thermondo",
+      "ats": "personio",
+      "ats_slug": "thermondo",
+      "careers_url": "https://thermondo.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 99
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Tines",
+      "ats": "greenhouse",
+      "ats_slug": "tines",
+      "careers_url": "https://job-boards.greenhouse.io/tines",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 100
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Tourlane",
+      "ats": "ashby",
+      "ats_slug": "tourlane",
+      "careers_url": "https://jobs.ashbyhq.com/tourlane",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 101
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Trade Republic",
+      "ats": "greenhouse",
+      "ats_slug": "traderepublicbank",
+      "careers_url": "https://job-boards.greenhouse.io/traderepublicbank",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 102
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "TravelPerk",
+      "ats": "ashby",
+      "ats_slug": "perk",
+      "careers_url": "https://jobs.ashbyhq.com/perk",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 103
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Trivago",
+      "ats": "greenhouse",
+      "ats_slug": "trivago",
+      "careers_url": "https://job-boards.greenhouse.io/trivago",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 104
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Typeform",
+      "ats": "greenhouse",
+      "ats_slug": "typeform",
+      "careers_url": "https://job-boards.greenhouse.io/typeform",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 105
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Unzer",
+      "ats": "lever",
+      "ats_slug": "unzer",
+      "careers_url": "https://jobs.lever.co/unzer",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 106
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Upvest",
+      "ats": "ashby",
+      "ats_slug": "upvest",
+      "careers_url": "https://jobs.ashbyhq.com/upvest",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 107
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Vercel",
+      "ats": "greenhouse",
+      "ats_slug": "vercel",
+      "careers_url": "https://job-boards.greenhouse.io/vercel",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 108
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Vivid Money",
+      "ats": "personio",
+      "ats_slug": "vivid",
+      "careers_url": "https://vivid.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 109
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Westwing",
+      "ats": "personio",
+      "ats_slug": "westwing",
+      "careers_url": "https://westwing.jobs.personio.de",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 110
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Wikimedia Foundation",
+      "ats": "greenhouse",
+      "ats_slug": "wikimedia",
+      "careers_url": "https://job-boards.greenhouse.io/wikimedia",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 111
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Wolt",
+      "ats": "greenhouse",
+      "ats_slug": "wolt",
+      "careers_url": "https://job-boards.greenhouse.io/wolt",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 112
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Wooga",
+      "ats": "greenhouse",
+      "ats_slug": "wooga",
+      "careers_url": "https://job-boards.greenhouse.io/wooga",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 113
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Zapier",
+      "ats": "ashby",
+      "ats_slug": "zapier",
+      "careers_url": "https://jobs.ashbyhq.com/zapier",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 114
+  },
+  {
+    "model": "jobs.company",
+    "fields": {
+      "name": "Zenjob",
+      "ats": "ashby",
+      "ats_slug": "zenjob",
+      "careers_url": "https://jobs.ashbyhq.com/zenjob",
+      "active": true,
+      "last_error": "",
+      "created_at": "2026-01-01T00:00:00Z"
+    },
+    "pk": 115
+  }
+]
