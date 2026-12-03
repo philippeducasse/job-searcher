@@ -344,6 +344,16 @@ button:focus-visible {
 .job.closed {
   opacity: 0.6;
 }
+.job.applied {
+  border-left: 4px solid var(--ok);
+  background: color-mix(in srgb, var(--ok) 5%, var(--panel));
+}
+.badge.applied {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+  font-weight: 600;
+}
 .job-main {
   min-width: 0;
 }

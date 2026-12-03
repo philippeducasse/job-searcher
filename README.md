@@ -39,6 +39,10 @@ cd ../frontend && npm install && npm run dev   # terminal 2
 ```
 </details>
 
+Clicking **Apply** opens the posting in a new tab and marks the job as applied: it gets a green "✓ Applied" badge, the
+button turns into "Open again", and the **My applications** filter lists everything you applied to (including postings
+that have since closed). Use "mark as applied" / "undo applied" to fix it by hand.
+
 Open http://localhost:5173. The **Refresh** button in the header starts a scrape in the background and shows progress.
 On the **Companies** tab you can add a company by pasting its careers URL (the ATS is detected automatically), and
 switch boards on or off. The Django admin is at http://localhost:8000/admin/ (create a user with

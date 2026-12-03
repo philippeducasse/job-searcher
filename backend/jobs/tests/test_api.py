@@ -77,6 +77,43 @@ class JobApiTests(TestCase):
         self.assertEqual(loc, {"": 1, "berlin": 1, "remote": 0})
 
 
+class AppliedApiTests(TestCase):
+    def setUp(self):
+        self.api = APIClient()
+        self.c = Company.objects.create(name="Acme", ats="greenhouse", ats_slug="acme")
+        self.j1 = make_job(self.c, "1")
+        self.j2 = make_job(self.c, "2")
+
+    def test_mark_and_unmark(self):
+        r = self.api.post(f"/api/jobs/{self.j1.pk}/applied/")
+        self.assertEqual(r.status_code, 200)
+        first = r.json()["applied_at"]
+        self.assertIsNotNone(first)
+        # Clicking Apply again keeps the original date.
+        self.assertEqual(self.api.post(f"/api/jobs/{self.j1.pk}/applied/").json()["applied_at"], first)
+        r = self.api.delete(f"/api/jobs/{self.j1.pk}/applied/")
+        self.assertIsNone(r.json()["applied_at"])
+        self.assertEqual(self.api.post("/api/jobs/9999/applied/").status_code, 404)
+
+    def test_filter_and_facet(self):
+        self.api.post(f"/api/jobs/{self.j1.pk}/applied/")
+        ids = lambda **p: [j["id"] for j in self.api.get("/api/jobs/", p).json()["results"]]
+        self.assertEqual(ids(applied="yes"), [self.j1.pk])
+        self.assertEqual(ids(applied="no"), [self.j2.pk])
+        f = {x["value"]: x["count"] for x in self.api.get("/api/facets/", {"applied": "yes"}).json()["applied"]}
+        self.assertEqual(f, {"": 2, "no": 1, "yes": 1})
+
+    def test_applied_view_includes_closed_postings(self):
+        self.api.post(f"/api/jobs/{self.j1.pk}/applied/")
+        Job.objects.filter(pk=self.j1.pk).update(is_active=False)
+        self.assertEqual(self.api.get("/api/jobs/", {"applied": "yes"}).json()["count"], 1)
+        self.assertEqual(self.api.get("/api/jobs/", {"applied": "yes", "active": "true"}).json()["count"], 0)
+        self.assertEqual(self.api.get("/api/jobs/").json()["count"], 1)  # only j2
+        for params in ({}, {"applied": "yes"}):
+            f = {x["value"]: x["count"] for x in self.api.get("/api/facets/", params).json()["applied"]}
+            self.assertEqual(f, {"": 1, "no": 1, "yes": 1}, params)
+
+
 class CompanyApiTests(TestCase):
     def setUp(self):
         self.api = APIClient()

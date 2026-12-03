@@ -18,7 +18,8 @@ class JobSerializer(serializers.ModelSerializer):
         model = Job
         fields = ["id", "title", "company", "location_raw", "department", "is_berlin", "is_remote_de",
                   "role_category", "role_category_label", "seniority", "seniority_label", "apply_url",
-                  "posted_at", "first_seen_at", "last_seen_at", "is_active"]
+                  "posted_at", "first_seen_at", "last_seen_at", "is_active", "applied_at"]
+        read_only_fields = fields
 
 
 class CompanySerializer(serializers.ModelSerializer):

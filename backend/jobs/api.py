@@ -12,7 +12,7 @@ from django.db import IntegrityError
 from django.db.models import Count, Q, QuerySet
 from django.utils import timezone
 from rest_framework import mixins, status, viewsets
-from rest_framework.decorators import api_view
+from rest_framework.decorators import action, api_view
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
@@ -24,13 +24,14 @@ from .serializers import (CompanyCreateSerializer, CompanySerializer, JobSeriali
                           ScrapeRunSerializer)
 
 ORDERINGS = {
+    "applied": ("-applied_at", "-first_seen_at"),
     "newest": ("-first_seen_at", "-id"),
     "oldest": ("first_seen_at", "id"),
     "posted": ("-posted_at", "-first_seen_at"),
     "title": ("title",),
     "company": ("company__name", "title"),
 }
-FACETS = ("role_category", "seniority", "location", "company")
+FACETS = ("role_category", "seniority", "location", "company", "applied")
 
 
 def _multi(params, key: str) -> list[str]:
@@ -41,10 +42,22 @@ def _multi(params, key: str) -> list[str]:
     return out
 
 
+def _with(params, **overrides):
+    """Copy of the query params with some values replaced ("" removes the key)."""
+    q = params.copy()
+    for k, v in overrides.items():
+        q.pop(k, None)
+        if v:
+            q[k] = v
+    return q
+
+
 def filter_jobs(params, skip: str | None = None) -> QuerySet:
     qs = Job.objects.filter(company__active=True)
 
-    active = params.get("active", "true").lower()
+    # Your applications stay visible after the posting closes, unless asked otherwise.
+    default_active = "all" if params.get("applied", "").lower() in ("yes", "true", "1") else "true"
+    active = params.get("active", default_active).lower()
     if active in ("true", "1", "yes"):
         qs = qs.filter(is_active=True)
     elif active in ("false", "0", "no"):
@@ -71,6 +84,13 @@ def filter_jobs(params, skip: str | None = None) -> QuerySet:
         elif location == "remote":
             qs = qs.filter(is_remote_de=True)
 
+    if skip != "applied":
+        applied = params.get("applied", "").lower()
+        if applied in ("yes", "true", "1"):
+            qs = qs.filter(applied_at__isnull=False)
+        elif applied in ("no", "false", "0"):
+            qs = qs.filter(applied_at__isnull=True)
+
     if since := params.get("since_days"):
         try:
             qs = qs.filter(first_seen_at__gte=timezone.now() - timedelta(days=float(since)))
@@ -83,10 +103,23 @@ class JobViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.Gene
     serializer_class = JobSerializer
 
     def get_queryset(self):
-        if self.action == "retrieve":
+        if self.action in ("retrieve", "applied"):
             return Job.objects.select_related("company")
         ordering = ORDERINGS.get(self.request.query_params.get("ordering", "newest"), ORDERINGS["newest"])
         return filter_jobs(self.request.query_params).select_related("company").order_by(*ordering)
+
+    @action(detail=True, methods=["post", "delete"])
+    def applied(self, request, pk=None):
+        """POST marks the job as applied (keeps the first timestamp); DELETE clears it."""
+        job = self.get_object()
+        if request.method == "POST":
+            if job.applied_at is None:
+                job.applied_at = timezone.now()
+                job.save(update_fields=["applied_at"])
+        else:
+            job.applied_at = None
+            job.save(update_fields=["applied_at"])
+        return Response(self.get_serializer(job).data)
 
 
 @api_view(["GET"])
@@ -112,6 +145,11 @@ def facets(request):
             {"value": "", "label": "Berlin or remote", "count": loc_qs.count()},
             {"value": "berlin", "label": "Berlin", "count": loc_qs.filter(is_berlin=True).count()},
             {"value": "remote", "label": "Remote (Germany)", "count": loc_qs.filter(is_remote_de=True).count()},
+        ],
+        # Each count matches what selecting that option shows (the Applied view includes closed postings).
+        "applied": [
+            {"value": v, "label": label, "count": filter_jobs(_with(p, applied=v)).count()}
+            for v, label in (("", "All"), ("no", "Not applied"), ("yes", "Applied"))
         ],
         "company": [{"value": r["company_id"], "label": r["company__name"], "count": r["n"]} for r in company_rows],
         "labels": {"role_category": cat_labels, "seniority": sen_labels},

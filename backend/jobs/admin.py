@@ -26,7 +26,7 @@ class CompanyAdmin(admin.ModelAdmin):
 @admin.register(Job)
 class JobAdmin(admin.ModelAdmin):
     list_display = ("title", "company", "role_category", "seniority", "is_berlin", "is_remote_de",
-                    "is_active", "first_seen_at")
+                    "is_active", "applied_at", "first_seen_at")
     list_filter = ("is_active", "role_category", "seniority", "is_berlin", "is_remote_de", "company__ats")
     search_fields = ("title", "company__name", "location_raw")
     list_select_related = ("company",)

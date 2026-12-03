@@ -79,6 +79,8 @@ class Job(models.Model):
     first_seen_at = models.DateTimeField(auto_now_add=True)
     last_seen_at = models.DateTimeField()
     is_active = models.BooleanField(default=True)
+    # Set when the user clicks "Apply" in the UI (or marks it by hand). Never touched by the scraper.
+    applied_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["-first_seen_at"]

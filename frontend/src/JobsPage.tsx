@@ -51,6 +51,21 @@ export function JobsPage({ reloadKey }: { reloadKey: number }) {
     return () => ctrl.abort()
   }, [filters, requestKey])
 
+  const setApplied = async (job: Job, applied: boolean) => {
+    if (Boolean(job.applied_at) === applied) return
+    const patch = (applied_at: string | null) =>
+      setPage((p) => p && { ...p, results: p.results.map((j) => (j.id === job.id ? { ...j, applied_at } : j)) })
+    patch(applied ? new Date().toISOString() : null) // optimistic
+    try {
+      const saved = await api.markApplied(job.id, applied)
+      patch(saved.applied_at)
+      setFacets(await api.facets(filters))
+    } catch (e) {
+      patch(job.applied_at)
+      setError((e as Error).message)
+    }
+  }
+
   const reset = () => {
     window.clearTimeout(queryTimer.current)
     setQuery('')
@@ -80,6 +95,21 @@ export function JobsPage({ reloadKey }: { reloadKey: number }) {
                 onClick={() => update({ location: l.value })}
               >
                 {l.value === '' ? 'All' : l.value === 'remote' ? 'Remote DE' : l.label} <span className="count">{l.count}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h3>My applications</h3>
+          <div className="segmented">
+            {(facets?.applied ?? []).map((a) => (
+              <button
+                key={a.value}
+                className={filters.applied === a.value ? 'active' : ''}
+                onClick={() => update({ applied: a.value })}
+              >
+                {a.label} <span className="count">{a.count}</span>
               </button>
             ))}
           </div>
@@ -193,6 +223,7 @@ export function JobsPage({ reloadKey }: { reloadKey: number }) {
             <select value={filters.ordering} onChange={(e) => update({ ordering: e.target.value })}>
               <option value="newest">Newest first</option>
               <option value="posted">Posting date</option>
+              <option value="applied">Applied date</option>
               <option value="company">Company</option>
               <option value="title">Title</option>
             </select>
@@ -210,7 +241,7 @@ export function JobsPage({ reloadKey }: { reloadKey: number }) {
 
         <ul className="job-list">
           {page?.results.map((job) => (
-            <JobRow key={job.id} job={job} />
+            <JobRow key={job.id} job={job} onApplied={setApplied} />
           ))}
         </ul>
 
@@ -240,15 +271,25 @@ function isNew(job: Job) {
   return Date.now() - new Date(job.first_seen_at).getTime() < 2 * 86400 * 1000
 }
 
-function JobRow({ job }: { job: Job }) {
+type RowProps = { job: Job; onApplied: (job: Job, applied: boolean) => void }
+
+function JobRow({ job, onApplied }: RowProps) {
+  const applied = Boolean(job.applied_at)
+  // Opening the application page counts as applying (left or middle click).
+  const markOnOpen = () => onApplied(job, true)
   return (
-    <li className={`job ${job.is_active ? '' : 'closed'}`}>
+    <li className={`job ${job.is_active ? '' : 'closed'} ${applied ? 'applied' : ''}`}>
       <div className="job-main">
         <div className="job-title">
           <a href={job.apply_url} target="_blank" rel="noopener noreferrer">
             {job.title}
           </a>
-          {isNew(job) && job.is_active && <span className="badge new">new</span>}
+          {applied && (
+            <span className="badge applied" title={`Applied ${new Date(job.applied_at!).toLocaleString()}`}>
+              ✓ Applied {formatDate(job.applied_at)}
+            </span>
+          )}
+          {!applied && isNew(job) && job.is_active && <span className="badge new">new</span>}
           {!job.is_active && <span className="badge closed">closed</span>}
         </div>
         <div className="job-meta">
@@ -264,9 +305,19 @@ function JobRow({ job }: { job: Job }) {
         {job.location_raw && <div className="job-location muted">{job.location_raw}</div>}
       </div>
       <div className="job-side">
-        <a className="btn primary" href={job.apply_url} target="_blank" rel="noopener noreferrer">
-          Apply ↗
+        <a
+          className={`btn ${applied ? '' : 'primary'}`}
+          href={job.apply_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={markOnOpen}
+          onAuxClick={(e) => e.button === 1 && markOnOpen()}
+        >
+          {applied ? 'Open again ↗' : 'Apply ↗'}
         </a>
+        <button className="link small" onClick={() => onApplied(job, !applied)}>
+          {applied ? 'undo applied' : 'mark as applied'}
+        </button>
         <span className="muted small" title={`First seen ${formatDate(job.first_seen_at)}`}>
           seen {timeAgo(job.first_seen_at)}
         </span>
