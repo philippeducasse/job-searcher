@@ -33,6 +33,7 @@ See `README.md` for setup, run and cron instructions.
 - **Header:** last-scrape summary (board errors shown in a tooltip) and a **Refresh** button that polls progress and reloads the data when the run finishes.
 - **Companies page:** add-by-URL form with detection feedback, a filterable table (active switch, board link, job count, last scraped, last error, remove).
 - **Applied tracking:** clicking Apply (left or middle click) sets `Job.applied_at` via `POST /api/jobs/{id}/applied/` (`DELETE` undoes it). The row shows a green "✓ Applied <date>" badge and an "Open again" button, with mark/undo links. The "My applications" filter (`?applied=yes|no`) includes closed postings in the Applied view, and you can sort by applied date. The scraper never touches `applied_at`.
+- **Archiving:** "archive" sets `Job.archived_at` via `POST /api/jobs/{id}/archived/` (`DELETE` restores it). Archived jobs are hidden by default; the Archived filter (`?archived=no|all|yes`) shows or isolates them (the archived-only view includes closed postings, and the Applied view includes archived applications). Sortable by archived date; the scraper never touches `archived_at`.
 - Light and dark mode. `npm run build` and `npm run lint` are clean.
 
 ### Verification done
@@ -46,4 +47,4 @@ See `README.md` for setup, run and cron instructions.
 - **More ATSs:** Teamtailor (Tibber, Ecosia?), Workday, SAP SuccessFactors, join.com and Softgarden would cover many of the ~65 candidates still without a board (Zalando, Scalable, Taxfix, Mambu, Klarna, Revolut, …). Some careers pages (Zalando, Ecosia) are behind bot protection and return 403.
 - **Group duplicates:** some companies post the same role once per country (Elastic, Grafana, Mozilla). The UI could group them by (company, title).
 - **Personio rate limits:** the probe can hit 429s under high concurrency. Re-probe missing names with `--workers 2`.
-- Hide or star individual jobs ("not interested"); notes per application.
+- Star individual jobs; notes per application.

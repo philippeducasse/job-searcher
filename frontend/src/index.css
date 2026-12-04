@@ -354,6 +354,12 @@ button:focus-visible {
   color: #fff;
   font-weight: 600;
 }
+.job.archived {
+  opacity: 0.5;
+}
+.badge.archived {
+  color: var(--muted);
+}
 .job-main {
   min-width: 0;
 }

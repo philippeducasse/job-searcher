@@ -25,13 +25,15 @@ from .serializers import (CompanyCreateSerializer, CompanySerializer, JobSeriali
 
 ORDERINGS = {
     "applied": ("-applied_at", "-first_seen_at"),
+    "archived": ("-archived_at", "-first_seen_at"),
     "newest": ("-first_seen_at", "-id"),
     "oldest": ("first_seen_at", "id"),
     "posted": ("-posted_at", "-first_seen_at"),
     "title": ("title",),
     "company": ("company__name", "title"),
 }
-FACETS = ("role_category", "seniority", "location", "company", "applied")
+FACETS = ("role_category", "seniority", "location", "company", "applied", "archived")
+YES = ("yes", "true", "1")
 
 
 def _multi(params, key: str) -> list[str]:
@@ -55,8 +57,9 @@ def _with(params, **overrides):
 def filter_jobs(params, skip: str | None = None) -> QuerySet:
     qs = Job.objects.filter(company__active=True)
 
-    # Your applications stay visible after the posting closes, unless asked otherwise.
-    default_active = "all" if params.get("applied", "").lower() in ("yes", "true", "1") else "true"
+    # Your applications and archived jobs stay visible after the posting closes, unless asked otherwise.
+    own_list = params.get("applied", "").lower() in YES or params.get("archived", "").lower() in YES
+    default_active = "all" if own_list else "true"
     active = params.get("active", default_active).lower()
     if active in ("true", "1", "yes"):
         qs = qs.filter(is_active=True)
@@ -86,10 +89,20 @@ def filter_jobs(params, skip: str | None = None) -> QuerySet:
 
     if skip != "applied":
         applied = params.get("applied", "").lower()
-        if applied in ("yes", "true", "1"):
+        if applied in YES:
             qs = qs.filter(applied_at__isnull=False)
         elif applied in ("no", "false", "0"):
             qs = qs.filter(applied_at__isnull=True)
+
+    if skip != "archived":
+        # Archived jobs are hidden by default; ?archived=yes lists only them, ?archived=all shows everything.
+        # The Applied view shows your applications whether or not you archived them.
+        default_archived = "all" if params.get("applied", "").lower() in YES else "no"
+        archived = params.get("archived", default_archived).lower()
+        if archived in YES:
+            qs = qs.filter(archived_at__isnull=False)
+        elif archived in ("no", "false", "0"):
+            qs = qs.filter(archived_at__isnull=True)
 
     if since := params.get("since_days"):
         try:
@@ -103,23 +116,27 @@ class JobViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.Gene
     serializer_class = JobSerializer
 
     def get_queryset(self):
-        if self.action in ("retrieve", "applied"):
+        if self.action in ("retrieve", "applied", "archived"):
             return Job.objects.select_related("company")
         ordering = ORDERINGS.get(self.request.query_params.get("ordering", "newest"), ORDERINGS["newest"])
         return filter_jobs(self.request.query_params).select_related("company").order_by(*ordering)
 
+    def _toggle_timestamp(self, request, field: str):
+        """POST sets the timestamp (keeps the first one); DELETE clears it."""
+        job = self.get_object()
+        value = (getattr(job, field) or timezone.now()) if request.method == "POST" else None
+        if value != getattr(job, field):
+            setattr(job, field, value)
+            job.save(update_fields=[field])
+        return Response(self.get_serializer(job).data)
+
     @action(detail=True, methods=["post", "delete"])
     def applied(self, request, pk=None):
-        """POST marks the job as applied (keeps the first timestamp); DELETE clears it."""
-        job = self.get_object()
-        if request.method == "POST":
-            if job.applied_at is None:
-                job.applied_at = timezone.now()
-                job.save(update_fields=["applied_at"])
-        else:
-            job.applied_at = None
-            job.save(update_fields=["applied_at"])
-        return Response(self.get_serializer(job).data)
+        return self._toggle_timestamp(request, "applied_at")
+
+    @action(detail=True, methods=["post", "delete"])
+    def archived(self, request, pk=None):
+        return self._toggle_timestamp(request, "archived_at")
 
 
 @api_view(["GET"])
@@ -150,6 +167,10 @@ def facets(request):
         "applied": [
             {"value": v, "label": label, "count": filter_jobs(_with(p, applied=v)).count()}
             for v, label in (("", "All"), ("no", "Not applied"), ("yes", "Applied"))
+        ],
+        "archived": [
+            {"value": v, "label": label, "count": filter_jobs(_with(p, archived=v)).count()}
+            for v, label in (("no", "Hide"), ("all", "Show"), ("yes", "Only archived"))
         ],
         "company": [{"value": r["company_id"], "label": r["company__name"], "count": r["n"]} for r in company_rows],
         "labels": {"role_category": cat_labels, "seniority": sen_labels},

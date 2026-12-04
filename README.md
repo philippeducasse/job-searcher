@@ -43,6 +43,9 @@ Clicking **Apply** opens the posting in a new tab and marks the job as applied: 
 button turns into "Open again", and the **My applications** filter lists everything you applied to (including postings
 that have since closed). Use "mark as applied" / "undo applied" to fix it by hand.
 
+Click **archive** on a job you looked at that isn't a fit: it fades out and disappears from the list on the next reload
+(click **unarchive** to bring it back). The **Archived** filter shows them again (Show) or lists only them.
+
 Open http://localhost:5173. The **Refresh** button in the header starts a scrape in the background and shows progress.
 On the **Companies** tab you can add a company by pasting its careers URL (the ATS is detected automatically), and
 switch boards on or off. The Django admin is at http://localhost:8000/admin/ (create a user with

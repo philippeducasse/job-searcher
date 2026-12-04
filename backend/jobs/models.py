@@ -81,6 +81,8 @@ class Job(models.Model):
     is_active = models.BooleanField(default=True)
     # Set when the user clicks "Apply" in the UI (or marks it by hand). Never touched by the scraper.
     applied_at = models.DateTimeField(null=True, blank=True)
+    # Set when the user archives the job ("looked at it, not a fit"). Hidden from the list by default.
+    archived_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["-first_seen_at"]

@@ -67,6 +67,14 @@ class SyncTests(TestCase):
         sync_company_jobs(self.company, [nj("1")])  # reopened
         self.assertEqual(Job.objects.get(external_id="1").applied_at, applied)
 
+    def test_rescrape_keeps_archived_at(self):
+        sync_company_jobs(self.company, [nj("1")])
+        archived = timezone.now() - timedelta(days=1)
+        Job.objects.filter(external_id="1").update(archived_at=archived)
+        sync_company_jobs(self.company, [])  # closed
+        sync_company_jobs(self.company, [nj("1", "Senior Backend Engineer")])  # reopened
+        self.assertEqual(Job.objects.get(external_id="1").archived_at, archived)
+
     def test_job_that_becomes_irrelevant_is_closed(self):
         sync_company_jobs(self.company, [nj("1")])
         sync_company_jobs(self.company, [nj("1", locations=["Remote - US"])])

@@ -114,6 +114,50 @@ class AppliedApiTests(TestCase):
             self.assertEqual(f, {"": 1, "no": 1, "yes": 1}, params)
 
 
+class ArchivedApiTests(TestCase):
+    def setUp(self):
+        self.api = APIClient()
+        self.c = Company.objects.create(name="Acme", ats="greenhouse", ats_slug="acme")
+        self.j1 = make_job(self.c, "1")
+        self.j2 = make_job(self.c, "2")
+
+    def ids(self, **params):
+        return [j["id"] for j in self.api.get("/api/jobs/", params).json()["results"]]
+
+    def facet(self, **params):
+        return {x["value"]: x["count"] for x in self.api.get("/api/facets/", params).json()["archived"]}
+
+    def test_archive_and_unarchive(self):
+        r = self.api.post(f"/api/jobs/{self.j1.pk}/archived/")
+        self.assertEqual(r.status_code, 200)
+        first = r.json()["archived_at"]
+        self.assertIsNotNone(first)
+        self.assertEqual(self.api.post(f"/api/jobs/{self.j1.pk}/archived/").json()["archived_at"], first)
+        self.assertIsNone(self.api.delete(f"/api/jobs/{self.j1.pk}/archived/").json()["archived_at"])
+        self.assertEqual(self.api.post("/api/jobs/9999/archived/").status_code, 404)
+
+    def test_archived_jobs_hidden_by_default(self):
+        self.api.post(f"/api/jobs/{self.j1.pk}/archived/")
+        self.assertEqual(self.ids(), [self.j2.pk])
+        self.assertEqual(self.ids(archived="yes"), [self.j1.pk])
+        self.assertEqual(sorted(self.ids(archived="all")), sorted([self.j1.pk, self.j2.pk]))
+        self.assertEqual(self.facet(), {"no": 1, "all": 2, "yes": 1})
+        self.assertEqual(self.api.get("/api/facets/").json()["total"], 1)
+
+    def test_archived_view_includes_closed_postings(self):
+        self.api.post(f"/api/jobs/{self.j1.pk}/archived/")
+        Job.objects.filter(pk=self.j1.pk).update(is_active=False)
+        self.assertEqual(self.ids(archived="yes"), [self.j1.pk])
+        self.assertEqual(self.ids(archived="yes", active="true"), [])
+
+    def test_applied_view_includes_archived_applications(self):
+        self.api.post(f"/api/jobs/{self.j1.pk}/applied/")
+        self.api.post(f"/api/jobs/{self.j1.pk}/archived/")
+        self.assertEqual(self.ids(applied="yes"), [self.j1.pk])
+        self.assertEqual(self.ids(applied="yes", archived="no"), [])
+        self.assertEqual(self.ids(), [self.j2.pk])
+
+
 class CompanyApiTests(TestCase):
     def setUp(self):
         self.api = APIClient()

@@ -51,20 +51,26 @@ export function JobsPage({ reloadKey }: { reloadKey: number }) {
     return () => ctrl.abort()
   }, [filters, requestKey])
 
-  const setApplied = async (job: Job, applied: boolean) => {
-    if (Boolean(job.applied_at) === applied) return
-    const patch = (applied_at: string | null) =>
-      setPage((p) => p && { ...p, results: p.results.map((j) => (j.id === job.id ? { ...j, applied_at } : j)) })
-    patch(applied ? new Date().toISOString() : null) // optimistic
+  // Optimistically sets/clears a timestamp on a row, then saves it and refreshes the counts.
+  // The row stays in the list until the next reload, so an archived job can be restored right away.
+  const setFlag = async (job: Job, field: 'applied_at' | 'archived_at', on: boolean) => {
+    if (Boolean(job[field]) === on) return
+    const patch = (value: string | null) =>
+      setPage((p) => p && { ...p, results: p.results.map((j) => (j.id === job.id ? { ...j, [field]: value } : j)) })
+    patch(on ? new Date().toISOString() : null)
     try {
-      const saved = await api.markApplied(job.id, applied)
-      patch(saved.applied_at)
+      const saved = await (field === 'applied_at' ? api.markApplied : api.markArchived)(job.id, on)
+      patch(saved[field])
       setFacets(await api.facets(filters))
     } catch (e) {
-      patch(job.applied_at)
+      patch(job[field])
       setError((e as Error).message)
     }
   }
+  const setApplied = (job: Job, on: boolean) => setFlag(job, 'applied_at', on)
+  const setArchived = (job: Job, on: boolean) => setFlag(job, 'archived_at', on)
+  // Matches the backend default: the Applied view includes archived applications.
+  const archivedDefault = filters.applied === 'yes' ? 'all' : 'no'
 
   const reset = () => {
     window.clearTimeout(queryTimer.current)
@@ -108,6 +114,21 @@ export function JobsPage({ reloadKey }: { reloadKey: number }) {
                 key={a.value}
                 className={filters.applied === a.value ? 'active' : ''}
                 onClick={() => update({ applied: a.value })}
+              >
+                {a.label} <span className="count">{a.count}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h3>Archived</h3>
+          <div className="segmented">
+            {(facets?.archived ?? []).map((a) => (
+              <button
+                key={a.value}
+                className={(filters.archived || archivedDefault) === a.value ? 'active' : ''}
+                onClick={() => update({ archived: a.value === archivedDefault ? '' : a.value })}
               >
                 {a.label} <span className="count">{a.count}</span>
               </button>
@@ -224,6 +245,7 @@ export function JobsPage({ reloadKey }: { reloadKey: number }) {
               <option value="newest">Newest first</option>
               <option value="posted">Posting date</option>
               <option value="applied">Applied date</option>
+              <option value="archived">Archived date</option>
               <option value="company">Company</option>
               <option value="title">Title</option>
             </select>
@@ -241,7 +263,7 @@ export function JobsPage({ reloadKey }: { reloadKey: number }) {
 
         <ul className="job-list">
           {page?.results.map((job) => (
-            <JobRow key={job.id} job={job} onApplied={setApplied} />
+            <JobRow key={job.id} job={job} onApplied={setApplied} onArchived={setArchived} />
           ))}
         </ul>
 
@@ -271,14 +293,19 @@ function isNew(job: Job) {
   return Date.now() - new Date(job.first_seen_at).getTime() < 2 * 86400 * 1000
 }
 
-type RowProps = { job: Job; onApplied: (job: Job, applied: boolean) => void }
+type RowProps = {
+  job: Job
+  onApplied: (job: Job, applied: boolean) => void
+  onArchived: (job: Job, archived: boolean) => void
+}
 
-function JobRow({ job, onApplied }: RowProps) {
+function JobRow({ job, onApplied, onArchived }: RowProps) {
   const applied = Boolean(job.applied_at)
+  const archived = Boolean(job.archived_at)
   // Opening the application page counts as applying (left or middle click).
   const markOnOpen = () => onApplied(job, true)
   return (
-    <li className={`job ${job.is_active ? '' : 'closed'} ${applied ? 'applied' : ''}`}>
+    <li className={`job ${job.is_active ? '' : 'closed'} ${applied ? 'applied' : ''} ${archived ? 'archived' : ''}`}>
       <div className="job-main">
         <div className="job-title">
           <a href={job.apply_url} target="_blank" rel="noopener noreferrer">
@@ -289,7 +316,12 @@ function JobRow({ job, onApplied }: RowProps) {
               ✓ Applied {formatDate(job.applied_at)}
             </span>
           )}
-          {!applied && isNew(job) && job.is_active && <span className="badge new">new</span>}
+          {archived && (
+            <span className="badge archived" title={`Archived ${new Date(job.archived_at!).toLocaleString()}`}>
+              archived {formatDate(job.archived_at)}
+            </span>
+          )}
+          {!applied && !archived && isNew(job) && job.is_active && <span className="badge new">new</span>}
           {!job.is_active && <span className="badge closed">closed</span>}
         </div>
         <div className="job-meta">
@@ -317,6 +349,13 @@ function JobRow({ job, onApplied }: RowProps) {
         </a>
         <button className="link small" onClick={() => onApplied(job, !applied)}>
           {applied ? 'undo applied' : 'mark as applied'}
+        </button>
+        <button
+          className="link small"
+          title={archived ? 'Show this job in the list again' : 'Not a fit: hide it from the list'}
+          onClick={() => onArchived(job, !archived)}
+        >
+          {archived ? 'unarchive' : 'archive'}
         </button>
         <span className="muted small" title={`First seen ${formatDate(job.first_seen_at)}`}>
           seen {timeAgo(job.first_seen_at)}

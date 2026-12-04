@@ -18,6 +18,7 @@ export type Job = {
   last_seen_at: string
   is_active: boolean
   applied_at: string | null
+  archived_at: string | null
 }
 
 export type Page<T> = { count: number; next: string | null; previous: string | null; results: T[] }
@@ -28,6 +29,7 @@ export type Facets = {
   seniority: Facet[]
   location: Facet[]
   applied: Facet[]
+  archived: Facet[]
   company: Facet<number>[]
 }
 
@@ -100,6 +102,7 @@ export type JobFilters = {
   company: string[]
   since_days: string
   applied: string
+  archived: string
   active: string
   ordering: string
   page: number
@@ -113,6 +116,7 @@ export const emptyFilters: JobFilters = {
   company: [],
   since_days: '',
   applied: '',
+  archived: '',
   active: 'true',
   ordering: 'newest',
   page: 1,
@@ -127,6 +131,7 @@ export function filtersToParams(f: JobFilters, { includePage = true } = {}): URL
   if (f.location) p.set('location', f.location)
   if (f.since_days) p.set('since_days', f.since_days)
   if (f.applied) p.set('applied', f.applied)
+  if (f.archived) p.set('archived', f.archived)
   if (f.active !== 'true') p.set('active', f.active)
   if (f.ordering !== 'newest') p.set('ordering', f.ordering)
   if (includePage && f.page > 1) p.set('page', String(f.page))
@@ -142,6 +147,7 @@ export function paramsToFilters(p: URLSearchParams): JobFilters {
     location: p.get('location') ?? '',
     since_days: p.get('since_days') ?? '',
     applied: p.get('applied') ?? '',
+    archived: p.get('archived') ?? '',
     active: p.get('active') ?? 'true',
     ordering: p.get('ordering') ?? 'newest',
     page: Number(p.get('page') ?? 1) || 1,
@@ -155,6 +161,8 @@ export const api = {
     request<Facets>(`/api/facets/?${filtersToParams(f, { includePage: false })}`, { signal }),
   markApplied: (id: number, applied: boolean) =>
     request<Job>(`/api/jobs/${id}/applied/`, { method: applied ? 'POST' : 'DELETE' }),
+  markArchived: (id: number, archived: boolean) =>
+    request<Job>(`/api/jobs/${id}/archived/`, { method: archived ? 'POST' : 'DELETE' }),
   companies: () => request<Company[]>('/api/companies/'),
   addCompany: (careers_url: string, name?: string) =>
     request<Company>('/api/companies/', { method: 'POST', body: JSON.stringify({ careers_url, name }) }),
