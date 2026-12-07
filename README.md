@@ -16,7 +16,7 @@ publishes schema.org `JobPosting` JSON-LD.
 Requirements: Python 3.12+, Node 20+, make.
 
 ```bash
-make            # installs deps, migrates, loads ~115 companies, first scrape, then starts both servers
+make            # installs deps, migrates, loads ~115 companies, first scrape, then starts both frontend and backend servers
 ```
 
 Open http://localhost:5173 (API on http://localhost:8000/api/). Ctrl-C stops both servers. Later runs skip
@@ -37,6 +37,7 @@ python3 -m venv .venv
 .venv/bin/python manage.py runserver          # terminal 1
 cd ../frontend && npm install && npm run dev   # terminal 2
 ```
+
 </details>
 
 Clicking **Apply** opens the posting in a new tab and marks the job as applied: it gets a green "✓ Applied" badge, the
@@ -53,10 +54,10 @@ switch boards on or off. The Django admin is at http://localhost:8000/admin/ (cr
 
 ## Management commands
 
-| Command | What it does |
-|---|---|
-| `scrape_jobs [--company NAME] [-v 2]` | Scrape all active boards (or one) and sync jobs. Jobs no longer listed are marked closed. |
-| `verify_companies [--all] [--deactivate]` | Hit every board and report posting counts and errors; optionally deactivate dead boards. |
+| Command                                   | What it does                                                                                                                        |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `scrape_jobs [--company NAME] [-v 2]`     | Scrape all active boards (or one) and sync jobs. Jobs no longer listed are marked closed.                                           |
+| `verify_companies [--all] [--deactivate]` | Hit every board and report posting counts and errors; optionally deactivate dead boards.                                            |
 | `probe_companies [--name NAME] [--write]` | Try slug guesses for the candidates in `jobs/seed_candidates.py` across all ATSs; `--write` updates `jobs/fixtures/companies.json`. |
 
 ## Scheduled scraping (cron)
